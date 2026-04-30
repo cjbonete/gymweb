@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Champion Gym – Grande Prairie, AB</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{--gold:#C9A84C;--gold-light:#E8C97A;--gold-dark:#9A7A2E;--red:#C0392B;}
+    [data-theme="dark"]{--bg:#0A0A0A;--bg2:#111111;--bg3:#1A1A1A;--border:rgba(201,168,76,0.18);--text:#F0EDE6;--text-muted:#9A9A8A;--nav-bg:rgba(10,10,10,0.92);--card-bg:#161616;}
+    [data-theme="light"]{--bg:#F5F2EC;--bg2:#EDEAE2;--bg3:#E4E0D6;--border:rgba(154,122,46,0.2);--text:#1A1A18;--text-muted:#6A6A5A;--nav-bg:rgba(245,242,236,0.95);--card-bg:#FFFFFF;}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;transition:background 0.4s,color 0.4s;overflow-x:hidden;}
+
+    /* Reuse navbar */
+    #navbar{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--nav-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);transition:background 0.4s;}
+    .nav-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:68px;}
+    .nav-logo img{height:44px;}
+    .nav-links{display:flex;align-items:center;gap:0.25rem;list-style:none;}
+    .nav-links>li{position:relative;}
+    .nav-links>li>a,.nav-links>li>button{display:flex;align-items:center;gap:4px;padding:0.45rem 0.75rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.85rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text);text-decoration:none;border:none;background:none;cursor:pointer;border-radius:4px;transition:color 0.2s,background 0.2s;}
+    .nav-links>li>a:hover,.nav-links>li>button:hover{color:var(--gold);background:rgba(201,168,76,0.08);}
+    .dropdown-menu{display:none;position:absolute;top:100%;left:0;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:0.5rem 0;min-width:210px;box-shadow:0 16px 48px rgba(0,0,0,0.45);z-index:200;}
+    .nav-links>li:hover .dropdown-menu{display:block;}
+    .dropdown-menu a{display:block;padding:0.55rem 1.1rem;font-family:'Barlow',sans-serif;font-size:0.85rem;font-weight:600;color:var(--text-muted);text-decoration:none;transition:color 0.2s,background 0.2s;}
+    .dropdown-menu a:hover{color:var(--gold);background:rgba(201,168,76,0.07);}
+    .dropdown-divider{height:1px;background:var(--border);margin:0.3rem 0;}
+    .sub-dropdown{position:relative;}
+    .sub-dropdown-menu{display:none;position:absolute;left:100%;top:0;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:0.5rem 0;min-width:180px;box-shadow:0 16px 48px rgba(0,0,0,0.45);}
+    .sub-dropdown:hover .sub-dropdown-menu{display:block;}
+    .nav-right{display:flex;align-items:center;gap:0.75rem;}
+    .btn-trial{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;background:var(--gold);color:#0A0A0A;border:none;border-radius:4px;padding:0.5rem 1.1rem;cursor:pointer;transition:background 0.2s,transform 0.15s;text-decoration:none;white-space:nowrap;}
+    .btn-trial:hover{background:var(--gold-light);transform:translateY(-1px);}
+    .theme-toggle{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:border-color 0.2s,background 0.2s;}
+    .theme-toggle:hover{border-color:var(--gold);background:rgba(201,168,76,0.08);}
+    .hamburger{display:none;flex-direction:column;gap:5px;width:36px;height:36px;align-items:center;justify-content:center;cursor:pointer;border:none;background:none;}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--text);border-radius:2px;transition:all 0.3s;}
+    .hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+    .hamburger.open span:nth-child(2){opacity:0;}
+    .hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+    #mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;bottom:0;background:var(--bg);overflow-y:auto;z-index:99;padding:1.5rem;}
+    #mobile-menu.open{display:block;}
+    .mobile-nav-item{border-bottom:1px solid var(--border);padding:0.85rem 0;}
+    .mobile-nav-item a,.mobile-nav-item button{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text);text-decoration:none;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;}
+    .mobile-sub{padding-left:1rem;margin-top:0.5rem;display:none;}
+    .mobile-sub.open{display:block;}
+    .mobile-sub a{display:block;padding:0.45rem 0;font-family:'Barlow',sans-serif;font-size:0.9rem;font-weight:600;color:var(--text-muted);text-decoration:none;}
+    @media(max-width:1023px){.nav-links{display:none;}.hamburger{display:flex;}}
+
+    /* ── PAGE HERO ── */
+    .contact-hero{
+      padding: 9rem 1.5rem 5rem;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      position: relative; overflow: hidden;
+      text-align: center;
+    }
+    .contact-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 65%);
+    }
+    .contact-hero::after {
+      content: 'CONTACT';
+      position: absolute; bottom: -3rem; left: 50%; transform: translateX(-50%);
+      font-family: 'Bebas Neue', sans-serif; font-size: 14rem;
+      color: var(--gold); opacity: 0.03; white-space: nowrap; pointer-events: none;
+    }
+    .section-eyebrow{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem;}
+    .section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3.2rem);line-height:1;color:var(--text);}
+
+    /* ── QUICK CONTACT CARDS ── */
+    .quick-grid {
+      max-width: 1280px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+      gap: 1rem; padding: 3rem 1.5rem;
+    }
+    .quick-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.8rem 1.5rem;
+      text-align: center;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .quick-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .quick-icon {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin: 0 auto 1rem;
+    }
+    .quick-label {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 0.4rem;
+    }
+    .quick-val {
+      font-weight: 700; font-size: 0.95rem; color: var(--text);
+      text-decoration: none; transition: color 0.2s; display: block;
+    }
+    .quick-val:hover { color: var(--gold); }
+    .quick-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+    /* ── MAIN CONTACT SECTION ── */
+    .contact-main {
+      max-width: 1280px; margin: 0 auto; padding: 3rem 1.5rem 5rem;
+      display: grid; grid-template-columns: 1fr 500px; gap: 4rem; align-items: start;
+    }
+    @media(max-width:900px){.contact-main{grid-template-columns:1fr;}}
+
+    /* Info Panel */
+    .contact-info-block {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
+    }
+    .info-header {
+      padding: 2rem;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    }
+    .info-header h2 {
+      font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem;
+      color: #0A0A0A; line-height: 1; margin-bottom: 0.3rem;
+    }
+    .info-header p { color: rgba(10,10,10,0.65); font-size: 0.88rem; }
+    .info-body { padding: 2rem; }
+    .info-row {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1rem 0; border-bottom: 1px solid var(--border);
+    }
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-icon-wrap {
+      width: 40px; height: 40px; border-radius: 8px; flex-shrink: 0;
+      background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.2);
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .info-text-label {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 0.25rem;
+    }
+    .info-text-val {
+      font-size: 0.92rem; font-weight: 700; color: var(--text);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .info-text-val:hover { color: var(--gold); }
+    .info-text-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.1rem; }
+
+    /* Hours Table in info */
+    .hours-compact { margin-top: 0.5rem; }
+    .hours-row {
+      display: flex; justify-content: space-between;
+      padding: 0.35rem 0; font-size: 0.85rem;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { color: var(--text); font-weight: 600; }
+    .hours-time { color: var(--gold); font-family: 'Barlow Condensed', sans-serif; font-size: 0.95rem; font-weight: 700; }
+
+    /* Socials */
+    .socials-row { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+    .social-link {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.6rem 1rem; border: 1px solid var(--border);
+      border-radius: 8px; text-decoration: none; color: var(--text-muted);
+      font-size: 0.8rem; font-weight: 700;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .social-link:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.06); }
+
+    /* ── CONTACT FORM ── */
+    .contact-form-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 2.5rem;
+      position: relative;
+    }
+    .contact-form-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 12px 12px 0 0;
+    }
+    .form-title {
+      font-family: 'Bebas Neue', sans-serif; font-size: 2rem;
+      color: var(--text); margin-bottom: 0.3rem; letter-spacing: 0.03em;
+    }
+    .form-sub { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.8rem; line-height: 1.6; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    @media(max-width:560px){ .form-row { grid-template-columns: 1fr; } }
+    .form-field { margin-bottom: 1rem; }
+    .form-field label {
+      display: block; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 0.4rem;
+    }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%; padding: 0.7rem 0.95rem;
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 6px; color: var(--text); font-family: 'Barlow', sans-serif;
+      font-size: 0.9rem; transition: border-color 0.2s; outline: none;
+    }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+      border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.08);
+    }
+    .form-field textarea { resize: none; height: 130px; }
+    .form-submit {
+      width: 100%; padding: 0.9rem;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 1rem; letter-spacing: 0.12em; text-transform: uppercase;
+      background: var(--gold); color: #0A0A0A;
+      border: none; border-radius: 6px; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .form-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .form-note {
+      text-align: center; font-size: 0.75rem; color: var(--text-muted);
+      margin-top: 0.75rem; line-height: 1.5;
+    }
+
+    /* Purpose chips */
+    .purpose-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .chip {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+      padding: 0.4rem 0.85rem; border-radius: 30px;
+      border: 1px solid var(--border); background: transparent;
+      color: var(--text-muted); cursor: pointer; transition: all 0.2s;
+    }
+    .chip.selected { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.1); }
+    .chip-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 0.5rem; display: block;
+    }
+
+    /* Map placeholder */
+    .map-section { padding: 0 1.5rem 5rem; }
+    .map-inner { max-width: 1280px; margin: 0 auto; }
+    .map-wrap {
+      border-radius: 12px; overflow: hidden; height: 380px;
+      border: 1px solid var(--border); position: relative;
+      background: var(--bg3);
+    }
+    .map-wrap iframe { width: 100%; height: 100%; border: 0; filter: grayscale(1) invert(0.9); }
+    [data-theme="dark"] .map-wrap iframe { filter: grayscale(1) invert(0.9) hue-rotate(180deg); }
+
+    /* Footer */
+    footer{background:var(--bg2);border-top:1px solid var(--border);padding:3.5rem 1.5rem 2rem;}
+    .footer-inner{max-width:1280px;margin:0 auto;}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:2.5rem;border-bottom:1px solid var(--border);}
+    @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;}}
+    @media(max-width:560px){.footer-grid{grid-template-columns:1fr;}}
+    .footer-brand p{font-size:0.85rem;color:var(--text-muted);line-height:1.7;max-width:280px;margin-top:0.8rem;}
+    .footer-socials{display:flex;gap:0.75rem;margin-top:1.2rem;}
+    .f-social{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:0.85rem;text-decoration:none;transition:border-color 0.2s,color 0.2s;}
+    .f-social:hover{border-color:var(--gold);color:var(--gold);}
+    .footer-col h5{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text);margin-bottom:1rem;}
+    .footer-col ul{list-style:none;}
+    .footer-col ul li{margin-bottom:0.55rem;}
+    .footer-col ul li a{font-size:0.85rem;color:var(--text-muted);text-decoration:none;transition:color 0.2s;}
+    .footer-col ul li a:hover{color:var(--gold);}
+    .footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:1.5rem;flex-wrap:wrap;gap:1rem;}
+    .footer-copy{font-size:0.8rem;color:var(--text-muted);}
+    .footer-phone-lnk{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--gold);text-decoration:none;}
+
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.6s ease,transform 0.6s ease;}
+    .reveal.visible{opacity:1;transform:none;}
+
+    /* Success state */
+    .success-banner {
+      display: none; background: rgba(39,174,96,0.12); border: 1px solid rgba(39,174,96,0.3);
+      border-radius: 8px; padding: 1.2rem; margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .success-banner.show { display: block; }
+    .success-banner p { color: #27ae60; font-weight: 700; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo/champion-logo.png" alt="Champion Gym" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+      <span style="display:none;font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--gold);letter-spacing:0.05em;">CHAMPION GYM</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li>
+        <button>Programs <svg width="10" height="6" viewBox="0 0 10 6" fill="none" style="margin-left:2px"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <ul class="dropdown-menu">
+          <li class="sub-dropdown">
+            <a href="programs.html" style="display:flex;justify-content:space-between;align-items:center;">Kids Training <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M2 1l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+            <ul class="sub-dropdown-menu">
+              <li><a href="little-champions.html">Little Champions (3–5)</a></li>
+              <li><a href="junior-programs.html">Junior Programs (6–11)</a></li>
+              <li><a href="youth-programs.html">Youth Programs (12–17)</a></li>
+            </ul>
+          </li>
+          <li><a href="adult-programs.html">Adult Programs (18+)</a></li>
+          <div class="dropdown-divider"></div>
+          <li><a href="strikefit.html">⚡ StrikeFIT Boxing</a></li>
+          <li><a href="private-training.html">Private Training</a></li>
+          <li><a href="neurofighter.html">NeuroFighter</a></li>
+          <li><a href="school-groups.html">School Groups</a></li>
+        </ul>
+      </li>
+      <li>
+        <button>Camps <svg width="10" height="6" viewBox="0 0 10 6" fill="none" style="margin-left:2px"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <ul class="dropdown-menu">
+          <li><a href="camps.html">All Camps</a></li>
+          <div class="dropdown-divider"></div>
+          <li><a href="hockey-camp.html">🏒 Champion Hockey Camp</a></li>
+          <li><a href="prod-day-camp.html">🎒 Pro-D Day Camp</a></li>
+          <li><a href="seasonal-camp.html">🌿 Seasonal Adventure Camp</a></li>
+        </ul>
+      </li>
+      <li><a href="birthday.html">Birthday Parties</a></li>
+      <li><a href="schedule.html">Schedule</a></li>
+      <li><a href="OurStaff.html">Our Staff</a></li>
+      <li><a href="ContactUs.html" style="color:var(--gold)">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+      <a href="signup.html" class="btn-trial">Free Trial</a>
+      <button class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile -->
+<div id="mobile-menu">
+  <div class="mobile-nav-item"><a href="index.html">Home</a></div>
+  <div class="mobile-nav-item"><button onclick="toggleMobileSub('sub-programs')">Programs <span>+</span></button><div id="sub-programs" class="mobile-sub"><a href="programs.html">All Programs</a><a href="little-champions.html">Little Champions</a><a href="junior-programs.html">Junior Programs</a><a href="youth-programs.html">Youth Programs</a><a href="adult-programs.html">Adult Programs</a><a href="strikefit.html">StrikeFIT</a></div></div>
+  <div class="mobile-nav-item"><button onclick="toggleMobileSub('sub-camps')">Camps <span>+</span></button><div id="sub-camps" class="mobile-sub"><a href="camps.html">All Camps</a><a href="hockey-camp.html">Hockey Camp</a><a href="prod-day-camp.html">Pro-D Day Camp</a><a href="seasonal-camp.html">Seasonal Camp</a></div></div>
+  <div class="mobile-nav-item"><a href="birthday.html">Birthday Parties</a></div>
+  <div class="mobile-nav-item"><a href="schedule.html">Schedule</a></div>
+  <div class="mobile-nav-item"><a href="OurStaff.html">Our Staff</a></div>
+  <div class="mobile-nav-item"><a href="ContactUs.html">Contact</a></div>
+  <div style="margin-top:1.5rem;"><a href="signup.html" class="btn-trial" style="width:100%;text-align:center;display:block;padding:0.85rem;">Claim Free Trial Class</a></div>
+</div>
+
+<!-- PAGE HERO -->
+<div class="contact-hero">
+  <div style="position:relative;z-index:1;">
+    <p class="section-eyebrow">We'd love to hear from you</p>
+    <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,7rem);line-height:0.9;color:var(--text);margin-bottom:1rem;">
+      Get In<br/><span style="color:var(--gold);">Touch</span>
+    </h1>
+    <p style="font-size:1rem;color:var(--text-muted);line-height:1.7;max-width:520px;margin:0 auto;">
+      Have a question about programs, membership, or just want to drop in? Our team is always here to help.
+    </p>
+  </div>
+</div>
+
+<!-- QUICK CONTACT CARDS -->
+<div class="quick-grid reveal">
+  <div class="quick-card">
+    <div class="quick-icon">📞</div>
+    <div class="quick-label">Call Us</div>
+    <a href="tel:7808334448" class="quick-val">780-833-4448</a>
+    <div class="quick-sub">Mon–Fri 6am–9pm</div>
+  </div>
+  <div class="quick-card">
+    <div class="quick-icon">📍</div>
+    <div class="quick-label">Location</div>
+    <span class="quick-val" style="cursor:default;">Grande Prairie, AB</span>
+    <div class="quick-sub">Alberta, Canada</div>
+  </div>
+  <div class="quick-card">
+    <div class="quick-icon">🕐</div>
+    <div class="quick-label">Hours Today</div>
+    <span class="quick-val" id="todayHours" style="cursor:default;">Loading...</span>
+    <div class="quick-sub" id="todayDay"></div>
+  </div>
+  <div class="quick-card">
+    <div class="quick-icon">⚡</div>
+    <div class="quick-label">Free Trial</div>
+    <a href="signup.html" class="quick-val">Book a Class</a>
+    <div class="quick-sub">No obligation, no card</div>
+  </div>
+</div>
+
+<!-- MAIN CONTACT SECTION -->
+<div class="contact-main">
+
+  <!-- Info Panel -->
+  <div class="contact-info-block reveal">
+    <div class="info-header">
+      <h2>Champion Gym</h2>
+      <p>Grande Prairie's premier martial arts & fitness community</p>
+    </div>
+    <div class="info-body">
+      <div class="info-row">
+        <div class="info-icon-wrap">📞</div>
+        <div>
+          <div class="info-text-label">Phone</div>
+          <a href="tel:7808334448" class="info-text-val">780-833-4448</a>
+          <div class="info-text-sub">Call or text anytime during hours</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon-wrap">📍</div>
+        <div>
+          <div class="info-text-label">Address</div>
+          <span class="info-text-val" style="cursor:default;">Grande Prairie, Alberta</span>
+          <div class="info-text-sub">Canada</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon-wrap">🕐</div>
+        <div>
+          <div class="info-text-label">Hours of Operation</div>
+          <div class="hours-compact">
+            <div class="hours-row"><span class="hours-day">Monday – Friday</span><span class="hours-time">6:00 AM – 9:00 PM</span></div>
+            <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">9:00 AM – 5:00 PM</span></div>
+            <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">11:00 AM – 1:00 PM</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="info-row" style="border-bottom:none;flex-direction:column;gap:0.75rem;">
+        <div class="info-text-label">Follow Champion Gym</div>
+        <div class="socials-row" style="flex-wrap:wrap;">
+          <a href="https://www.facebook.com/ChampionGymCanada/" class="social-link" target="_blank">f Facebook</a>
+          <a href="https://www.instagram.com/championgymcanada/" class="social-link" target="_blank">◎ Instagram</a>
+          <a href="https://x.com/championgymmma" class="social-link" target="_blank">𝕏 Twitter</a>
+          <a href="https://www.youtube.com/@ChampionGymCanada" class="social-link" target="_blank">▶ YouTube</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Form -->
+  <div class="contact-form-card reveal">
+    <div class="form-title">Send Us a Message</div>
+    <p class="form-sub">We typically respond within a few hours during business hours. For urgent inquiries, please call us directly.</p>
+
+    <div class="success-banner" id="successBanner">
+      <p>✓ Message sent! We'll get back to you shortly.</p>
+    </div>
+
+    <form id="contactForm" onsubmit="handleContactForm(event)">
+      <div class="form-row">
+        <div class="form-field">
+          <label>First Name *</label>
+          <input type="text" placeholder="First name" required />
+        </div>
+        <div class="form-field">
+          <label>Last Name *</label>
+          <input type="text" placeholder="Last name" required />
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Email Address *</label>
+        <input type="email" placeholder="you@email.com" required />
+      </div>
+      <div class="form-field">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="(780) 000-0000" />
+      </div>
+
+      <div class="form-field">
+        <span class="chip-label">What are you inquiring about?</span>
+        <div class="purpose-chips" id="purposeChips">
+          <button type="button" class="chip" onclick="selectChip(this)">General Question</button>
+          <button type="button" class="chip" onclick="selectChip(this)">Free Trial</button>
+          <button type="button" class="chip" onclick="selectChip(this)">Membership</button>
+          <button type="button" class="chip" onclick="selectChip(this)">Kids Programs</button>
+          <button type="button" class="chip" onclick="selectChip(this)">Birthday Party</button>
+          <button type="button" class="chip" onclick="selectChip(this)">Camps</button>
+          <button type="button" class="chip" onclick="selectChip(this)">Private Training</button>
+          <button type="button" class="chip" onclick="selectChip(this)">TCLA Academy</button>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>Your Message *</label>
+        <textarea placeholder="Tell us how we can help you..." required></textarea>
+      </div>
+
+      <button type="submit" class="form-submit" id="submitBtn">Send Message →</button>
+      <p class="form-note">🔒 Your information is safe with us and will never be shared.</p>
+    </form>
+  </div>
+
+</div>
+
+<!-- MAP -->
+<div class="map-section">
+  <div class="map-inner">
+    <p class="section-eyebrow reveal" style="margin-bottom:1rem;">Find Us</p>
+    <div class="map-wrap reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2289.123456789!2d-118.79341!3d55.170004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x539965abc123!2sGrande+Prairie%2C+AB!5e0!3m2!1sen!2sca!4v1234567890"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Champion Gym Location">
+      </iframe>
+    </div>
+    <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.75rem;text-align:center;">
+      Champion Gym · Grande Prairie, Alberta, Canada · <a href="tel:7808334448" style="color:var(--gold);text-decoration:none;">780-833-4448</a>
+    </p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="images/logo/champion-logo.png" alt="Champion Gym" height="50" onerror="this.style.display='none';this.nextElementSibling.style.display='block'" style="display:block"/>
+        <span style="display:none;font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--gold);letter-spacing:0.05em;">CHAMPION GYM</span>
+        <p>Empowering all ages through the strength, skill, strategy, and spirit of world-class martial arts.</p>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/ChampionGymCanada/" class="f-social" target="_blank">f</a>
+          <a href="https://x.com/championgymmma" class="f-social" target="_blank">𝕏</a>
+          <a href="https://www.instagram.com/championgymcanada/" class="f-social" target="_blank">◎</a>
+          <a href="https://www.youtube.com/@ChampionGymCanada" class="f-social" target="_blank">▶</a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Programs</h5><ul><li><a href="little-champions.html">Little Champions</a></li><li><a href="junior-programs.html">Junior Programs</a></li><li><a href="youth-programs.html">Youth Programs</a></li><li><a href="adult-programs.html">Adult Programs</a></li><li><a href="strikefit.html">StrikeFIT</a></li><li><a href="neurofighter.html">NeuroFighter</a></li></ul></div>
+      <div class="footer-col"><h5>More</h5><ul><li><a href="camps.html">Camps</a></li><li><a href="birthday.html">Birthday Parties</a></li><li><a href="academy.html">TCLA Academy</a></li><li><a href="schedule.html">Class Schedule</a></li><li><a href="OurStaff.html">Our Staff</a></li></ul></div>
+      <div class="footer-col"><h5>Hours</h5><ul><li><a href="#">Mon–Fri: 6am–9pm</a></li><li><a href="#">Saturday: 9am–5pm</a></li><li><a href="#">Sunday: 11am–1pm</a></li></ul><h5 style="margin-top:1.5rem;">Phone</h5><ul><li><a href="tel:7808334448">780-833-4448</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Champion Gym, Grande Prairie AB. All rights reserved.</p>
+      <a href="tel:7808334448" class="footer-phone-lnk">780-833-4448</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Theme
+  const html=document.documentElement,btn=document.getElementById('themeToggle');
+  function setTheme(t){html.setAttribute('data-theme',t);btn.textContent=t==='dark'?'🌙':'☀️';localStorage.setItem('cg-theme',t);}
+  setTheme(localStorage.getItem('cg-theme')||'dark');
+  btn.addEventListener('click',()=>setTheme(html.getAttribute('data-theme')==='dark'?'light':'dark'));
+
+  // Hamburger
+  const hb=document.getElementById('hamburgerBtn'),mm=document.getElementById('mobile-menu');
+  hb.addEventListener('click',()=>{hb.classList.toggle('open');mm.classList.toggle('open');document.body.style.overflow=mm.classList.contains('open')?'hidden':'';});
+  function toggleMobileSub(id){document.getElementById(id).classList.toggle('open');}
+
+  // Dynamic today hours
+  const day = new Date().getDay(); // 0=Sun,6=Sat
+  const dayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const hours = {0:'11:00 AM – 1:00 PM', 6:'9:00 AM – 5:00 PM'};
+  const todayH = hours[day] || '6:00 AM – 9:00 PM';
+  document.getElementById('todayHours').textContent = todayH;
+  document.getElementById('todayDay').textContent = dayNames[day];
+
+  // Chips
+  function selectChip(el) {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  // Form submit
+  function handleContactForm(e) {
+    e.preventDefault();
+    const sb = document.getElementById('successBanner');
+    const form = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    sb.classList.add('show');
+    form.reset();
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+    submitBtn.textContent = '✓ Message Sent';
+    submitBtn.style.background = '#27ae60';
+    submitBtn.disabled = true;
+    setTimeout(() => {
+      sb.classList.remove('show');
+      submitBtn.textContent = 'Send Message →';
+      submitBtn.style.background = '';
+      submitBtn.disabled = false;
+    }, 6000);
+  }
+
+  // Scroll reveal
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
